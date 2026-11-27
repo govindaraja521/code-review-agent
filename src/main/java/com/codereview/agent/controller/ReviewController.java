@@ -2,9 +2,12 @@ package com.codereview.agent.controller;
 
 import com.codereview.agent.config.OpenAiProperties;
 import com.codereview.agent.config.ReviewProperties;
+import com.codereview.agent.model.FixRequest;
+import com.codereview.agent.model.FixStatus;
 import com.codereview.agent.model.ReviewRequest;
 import com.codereview.agent.model.ReviewSettings;
 import com.codereview.agent.model.ReviewStatus;
+import com.codereview.agent.service.FixService;
 import com.codereview.agent.service.ReviewCoordinator;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -32,11 +35,14 @@ public class ReviewController {
     private final ReviewCoordinator coordinator;
     private final OpenAiProperties openAiProperties;
     private final ReviewProperties reviewProperties;
+    private final FixService fixService;
 
-    public ReviewController(ReviewCoordinator coordinator, OpenAiProperties openAiProperties, ReviewProperties reviewProperties) {
+    public ReviewController(ReviewCoordinator coordinator, OpenAiProperties openAiProperties,
+                            ReviewProperties reviewProperties, FixService fixService) {
         this.coordinator = coordinator;
         this.openAiProperties = openAiProperties;
         this.reviewProperties = reviewProperties;
+        this.fixService = fixService;
     }
 
     @GetMapping("/settings")
@@ -84,6 +90,16 @@ public class ReviewController {
                         .collect(Collectors.toList());
         String parent = dir.getParent() == null ? "" : dir.getParent();
         return ResponseEntity.ok(Map.of("current", dir.getAbsolutePath(), "parent", parent, "entries", entries));
+    }
+
+    @PostMapping("/fixes")
+    public ResponseEntity<FixStatus> applyFix(@RequestBody FixRequest request) {
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(fixService.submit(request));
+    }
+
+    @GetMapping("/fixes/{fixId}")
+    public FixStatus fixStatus(@PathVariable String fixId) {
+        return fixService.get(fixId);
     }
 }
 
