@@ -19,7 +19,8 @@
     <description>NACHA Code Review Agent</description>
 
     <properties>
-        <java.version>21</java.version>
+        <!-- Spring Boot 3.3 requires Java 17+. Keeping this at 17 makes the app runnable on current LTS JDKs. -->
+        <java.version>17</java.version>
     </properties>
 
     <dependencies>
