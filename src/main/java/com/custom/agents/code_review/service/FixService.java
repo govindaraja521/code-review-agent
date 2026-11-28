@@ -1,11 +1,11 @@
-package com.codereview.agent.service;
+package com.custom.agents.code_review.service;
 
-import com.codereview.agent.config.OpenAiProperties;
-import com.codereview.agent.model.Finding;
-import com.codereview.agent.model.FixRequest;
-import com.codereview.agent.model.FixStatus;
-import com.codereview.agent.model.ReviewResult;
-import com.codereview.agent.model.ReviewStatus;
+import com.custom.agents.common.config.OpenAiProperties;
+import com.custom.agents.code_review.model.Finding;
+import com.custom.agents.code_review.model.FixRequest;
+import com.custom.agents.code_review.model.FixStatus;
+import com.custom.agents.code_review.model.ReviewResult;
+import com.custom.agents.code_review.model.ReviewStatus;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.PreDestroy;

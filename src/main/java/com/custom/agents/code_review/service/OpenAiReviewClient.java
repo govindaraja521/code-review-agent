@@ -1,7 +1,7 @@
-package com.codereview.agent.service;
+package com.custom.agents.code_review.service;
 
-import com.codereview.agent.config.OpenAiProperties;
-import com.codereview.agent.model.Finding;
+import com.custom.agents.common.config.OpenAiProperties;
+import com.custom.agents.code_review.model.Finding;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Service;

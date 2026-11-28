@@ -1,4 +1,4 @@
-package com.codereview.agent.config;
+package com.custom.agents.common.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 

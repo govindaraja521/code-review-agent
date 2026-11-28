@@ -1,4 +1,4 @@
-package com.codereview.agent.model;
+package com.custom.agents.code_review.model;
 
 import java.time.Instant;
 import java.util.List;

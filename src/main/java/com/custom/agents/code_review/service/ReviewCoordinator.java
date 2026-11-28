@@ -1,10 +1,11 @@
-package com.codereview.agent.service;
+package com.custom.agents.code_review.service;
 
-import com.codereview.agent.config.ReviewProperties;
-import com.codereview.agent.model.Finding;
-import com.codereview.agent.model.ReviewRequest;
-import com.codereview.agent.model.ReviewResult;
-import com.codereview.agent.model.ReviewStatus;
+import com.custom.agents.common.config.ReviewProperties;
+import com.custom.agents.common.service.RepositoryScanner;
+import com.custom.agents.code_review.model.Finding;
+import com.custom.agents.code_review.model.ReviewRequest;
+import com.custom.agents.code_review.model.ReviewResult;
+import com.custom.agents.code_review.model.ReviewStatus;
 import jakarta.annotation.PreDestroy;
 import org.springframework.stereotype.Service;
 

@@ -1,6 +1,6 @@
 # Local Code Review Agent
 
-A local Spring Boot web app that scans a repository folder you select, sends reviewable source files to OpenAI, and presents concrete bugs and risks with file and line references.
+A local Spring Boot web app with two agents: a code review agent that reports concrete bugs and risks, and a code generation agent that creates project-aware files from a feature request or fix description.
 
 ## Run it
 
@@ -13,7 +13,21 @@ $env:OPEN_AI_MODEL = "gpt-4o-mini"                  # optional
 mvn spring-boot:run
 ```
 
-Open http://localhost:8080 and paste an absolute folder path, for example `C:\work\my-service`. The app reads files on the machine running Spring Boot; it never uploads a folder unless you start a review.
+Open http://localhost:8080 and choose **Code review agent** or **Code generation agent**. Pick a project folder, then enter a review focus or describe the code change you want. The generation agent reads the existing project conventions and previews its output before writing anything. Click **Apply generated files to project** to write them; existing files get a neighboring `.bak` backup. The app reads and writes files on the machine running Spring Boot.
+
+For backend requests, the generation agent can create controller, service, and repository/data access layers. If the request needs a database, it follows the project's existing persistence approach or adds a minimal setup with connection settings as placeholders in the project's configuration file.
+
+## Source layout
+
+Agent-specific Java code lives under `src/main/java/com/custom/agents`:
+
+```text
+com/custom/agents/
+  code_generation/  Generation controller, service, and models
+  code_review/      Review controller, services, and models
+  common/           Shared scanning, project browsing, configuration, and API errors
+  CodeReviewAgentApplication.java
+```
 
 ## Configuration
 
@@ -23,7 +37,7 @@ Open http://localhost:8080 and paste an absolute folder path, for example `C:\wo
 | --- | --- |
 | `OPEN_AI_PASS_KEY` | Required OpenAI API key. |
 | `OPEN_AI_BASE_URL` | Optional OpenAI-compatible API base URL. |
-| `OPEN_AI_MODEL` | Model used for reviews. |
+| `OPEN_AI_MODEL` | Model used for both agents. |
 | `REVIEW_MAX_FILES` | Maximum source files included in one run. |
 | `REVIEW_MAX_CHUNKS` | Maximum model requests per run. |
 

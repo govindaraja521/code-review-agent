@@ -13,7 +13,7 @@
     </parent>
 
     <groupId>com.nacha</groupId>
-    <artifactId>code-review-agent</artifactId>
+    <artifactId>custom-agent</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>code-review-agent</name>
     <description>NACHA Code Review Agent</description>

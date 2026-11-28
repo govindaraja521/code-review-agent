@@ -1,6 +1,6 @@
-package com.codereview.agent.service;
+package com.custom.agents.common.service;
 
-import com.codereview.agent.config.ReviewProperties;
+import com.custom.agents.common.config.ReviewProperties;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
